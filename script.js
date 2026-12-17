@@ -44,6 +44,7 @@
     const b = e.currentTarget;
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
   });
+  const paints = [];
   $$('article').forEach(art => {
     const steps = $$('.step', art);
     if (!steps.length) return;
@@ -60,7 +61,12 @@
       save(); paint();
     }));
     reset.addEventListener('click', () => { items.forEach(([id]) => delete done[id]); save(); paint(); });
-    paint();
+    paint(); paints.push(paint);
+    const go = document.createElement('button');
+    go.type = 'button'; go.className = 'gmb'; go.textContent = 'Mode atelier';
+    go.setAttribute('aria-label', 'Mode atelier : une étape à la fois, en gros caractères');
+    $('.tt', art).after(go);
+    go.addEventListener('click', () => garage(art));
   });
 
   // Shopping lists on the job sheets: ticks saved on this device, list can be shared or copied
@@ -127,4 +133,62 @@
   });
   $('#zx').addEventListener('click', () => zoom.close());
   box.addEventListener('click', () => zoom.close());
+
+  // Garage mode: one step at a time, large text on a dark screen
+  const gm = $('#gm'), gmb = $('#gmb'), prev = $('#gmprev'), next = $('#gmnext'), tick = $('#gmd');
+  let pages = [], at = 0, lock = null;
+  const keepOn = async () => {
+    try { lock = navigator.wakeLock ? await navigator.wakeLock.request('screen') : null; } catch { lock = null; }
+    $('#gmw').hidden = !lock;
+  };
+  document.addEventListener('visibilitychange', () => { if (gm.open && document.visibilityState === 'visible') keepOn(); });
+  const render = i => {
+    at = Math.max(0, Math.min(i, pages.length - 1));
+    const p = pages[at], last = at === pages.length - 1;
+    const c = p.el.cloneNode(true);
+    c.removeAttribute('id'); $$('[id]', c).forEach(x => x.removeAttribute('id'));
+    $$('.im', c).forEach(im => im.addEventListener('click', () => show(im)));
+    gmb.replaceChildren(c); gmb.scrollTop = 0;
+    $('#gms').textContent = p.sec;
+    $('#gmn').innerHTML = (p.id ? 'Étape ' + p.n : 'À lire') + ' <small>' + (at + 1) + '/' + pages.length + '</small>';
+    $('#gmp').style.width = ((at + 1) / pages.length * 100) + '%';
+    tick.hidden = !p.id;
+    if (p.id) { tick.setAttribute('aria-pressed', !!done[p.id]); tick.textContent = done[p.id] ? '✓ Faite' : 'Marquer comme faite'; }
+    prev.disabled = at === 0;
+    next.textContent = last ? 'Terminer' : p.id ? 'Fait, étape suivante ›' : 'Lu, continuer ›';
+  };
+  const garage = art => {
+    pages = []; let ph = '', pt = '';
+    $$('.ph, .pt, .step, .free', art).forEach(el => {
+      if (el.classList.contains('ph')) { ph = el.textContent; pt = ''; return; }
+      if (el.classList.contains('pt')) { pt = el.textContent; return; }
+      const step = el.classList.contains('step');
+      pages.push({ el, id: step ? el.id : null, n: step ? $('.num', el).textContent : '', sec: [ph, pt].filter(Boolean).join(' · ') });
+    });
+    if (!pages.length) return;
+    $('#gmt').textContent = $('.tt', art).textContent;
+    const todo = pages.findIndex(p => p.id && !done[p.id]);
+    const first = pages.findIndex(p => p.id && done[p.id]) === -1 ? 0 : todo;
+    gm.showModal(); render(first === -1 ? 0 : first); keepOn();
+  };
+  const mark = on => { const p = pages[at]; if (!p.id) return; if (on) done[p.id] = 1; else delete done[p.id]; save(); paints.forEach(f => f()); };
+  next.addEventListener('click', () => { mark(true); if (at === pages.length - 1) gm.close(); else render(at + 1); });
+  prev.addEventListener('click', () => render(at - 1));
+  tick.addEventListener('click', () => { mark(!done[pages[at].id]); render(at); });
+  $('#gmx').addEventListener('click', () => gm.close());
+  gm.addEventListener('close', () => {
+    lock?.release().catch(() => {}); lock = null;
+    pages[at]?.el.scrollIntoView({ block: 'start' });
+  });
+  gm.addEventListener('keydown', e => {
+    if (zoom.open) return;
+    if (e.key === 'ArrowRight') render(at + 1);
+    if (e.key === 'ArrowLeft') render(at - 1);
+  });
+  let sx = 0, sy = 0;
+  gmb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  gmb.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) render(at + (dx < 0 ? 1 : -1));
+  });
 })();
