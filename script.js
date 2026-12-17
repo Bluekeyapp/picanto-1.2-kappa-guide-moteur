@@ -2,6 +2,43 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  // Text size (the Aa button): saved on this device
+  const SIZES = [1, 1.15, 1.3, 1.5], root = document.documentElement;
+  let zi = 0;
+  try { zi = Math.max(0, SIZES.indexOf(+localStorage.getItem('picanto-taille'))); } catch {}
+  const applySize = () => {
+    const z = SIZES[zi];
+    if (z === 1) root.style.removeProperty('--z'); else root.style.setProperty('--z', z);
+    // Wide tables turn into cards when the screen is narrow or the text is large
+    root.classList.toggle('nw', innerWidth / z < 460);
+    root.classList.toggle('nw2', innerWidth / z < 330);
+    $$('.aa').forEach(b => {
+      b.querySelector('small').textContent = Math.round(z * 100) + ' %';
+      b.setAttribute('aria-label', 'Taille du texte : ' + Math.round(z * 100) + ' %. Toucher pour changer.');
+    });
+  };
+  $$('table.t').forEach(t => {
+    const two = t.classList.contains('two');
+    if (t.classList.length > (two ? 2 : 1) || t.querySelector('[rowspan],[colspan]') || !t.tHead) return;
+    const heads = [...t.tHead.rows[0].cells].map(c => c.textContent.trim());
+    $$('tbody tr', t).forEach(r => [...r.cells].forEach((c, i) => { if (heads[i]) c.dataset.l = heads[i]; }));
+    t.classList.add(two ? 'stk2' : 'stk');
+  });
+  $$('.aa').forEach(b => b.addEventListener('click', () => {
+    const el = $('#gm')?.open ? null : [...$$('main .step, main .tt, main .ph')].find(x => x.getBoundingClientRect().bottom > 80);
+    zi = (zi + 1) % SIZES.length;
+    try { localStorage.setItem('picanto-taille', SIZES[zi]); } catch {}
+    applySize();
+    el?.scrollIntoView({ block: 'start' });
+  }));
+  addEventListener('resize', applySize);
+  applySize();
+
+  // Works offline once opened (on the website only, not inside the Claude page)
+  if ('serviceWorker' in navigator && window.top === window && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
   // Menu on small screens
   const nav = $('#nav'), menu = $('#menu');
   const setMenu = open => { nav.classList.toggle('show', open); menu.setAttribute('aria-expanded', open); };

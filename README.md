@@ -6,7 +6,9 @@ Guide de réparation du moteur en français : démonter, contrôler et remonter,
 
 En ligne, sur téléphone ou ordinateur : https://bluekeyapp.github.io/picanto-1.2-kappa-guide-moteur/
 
-Sans connexion : téléchargez le dossier (bouton **Code**, puis **Download ZIP**), décompressez-le et ouvrez `index.html` dans un navigateur. Le guide fonctionne sans connexion internet.
+Sur iPhone : ouvrez le lien dans Safari, touchez le bouton Partager, puis « Sur l’écran d’accueil ». Le guide s’ouvre alors comme une application et fonctionne sans internet une fois ouvert une première fois. Le bouton **Aa** agrandit le texte.
+
+Sur ordinateur, sans connexion : téléchargez le dossier (bouton **Code**, puis **Download ZIP**), décompressez-le et ouvrez `index.html` dans un navigateur. Le guide fonctionne sans connexion internet.
 
 ## Contenu
 
@@ -22,6 +24,7 @@ Sans connexion : téléchargez le dossier (bouton **Code**, puis **Download ZIP*
 - `style.css` : la mise en page
 - `script.js` : le menu, la recherche, les coches et le zoom
 - `img/` : les dessins
+- `sw.js`, `manifest.webmanifest`, `icone-*.png` : l’application sur l’écran d’accueil et l’usage sans internet
 
 ## Source
 

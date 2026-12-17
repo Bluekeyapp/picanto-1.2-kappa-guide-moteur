@@ -5,7 +5,10 @@
   --bar:56px;--nav:296px
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:calc(var(--bar) + 14px);-webkit-text-size-adjust:100%}
+html{scroll-padding-top:calc(var(--bar) + 14px);-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:rgb(11 93 107/.18)}
+html:has(dialog[open]){overflow:hidden}
+main,#gmb{zoom:var(--z)}
+main{overflow-x:clip;overflow-wrap:break-word}h1,h2,h3,h4{hyphens:auto;-webkit-hyphens:auto}
 body{font:17px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:#fff}
 h1,h2,h3,h4,h5,h6{font-family:var(--disp);font-weight:600;line-height:1.15;text-wrap:balance}
 a{color:var(--ac)}
@@ -23,19 +26,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .brand{font:600 19px var(--disp);color:#fff;text-decoration:none;white-space:nowrap}.brand span{color:var(--yel)}
 #menu{display:none;background:none;border:1.5px solid #fff;border-radius:6px;padding:7px 12px;font-weight:600;line-height:1.2}
 .find{position:relative;margin-left:auto;flex:0 1 420px;min-width:0}
-#q{width:100%;height:40px;border:0;border-radius:6px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+#q{width:100%;height:44px;border:0;border-radius:8px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none}
+#q::-webkit-search-decoration{-webkit-appearance:none}
+.aa{flex:none;min-width:48px;height:44px;background:none;border:1.5px solid #fff;border-radius:8px;color:#fff;font:600 18px/1 var(--disp);padding:0 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.aa small{font:600 11px/1 system-ui,sans-serif;color:#fff;opacity:.85}
 #q::placeholder{color:var(--mut);opacity:1}
 #res{position:absolute;right:0;top:46px;width:min(560px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgb(23 33 43/.22)}
-#res a{display:block;padding:10px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.35}
-#res a:hover,#res a:focus{background:var(--acs)}#res small{display:block}#res p{padding:12px 14px}
+#res a{display:block;padding:10px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.35}#res small{display:block}#res p{padding:12px 14px}
 #res mark{background:var(--yel);color:inherit}
 
 /* layout */
 #nav{position:fixed;top:var(--bar);bottom:0;left:0;width:var(--nav);overflow:auto;padding:14px 10px 40px;background:var(--soft);border-right:1px solid var(--line);font-size:15px;line-height:1.35}
-#nav a{display:block;padding:7px 10px;border-radius:5px;color:var(--ink);text-decoration:none}
-#nav a:hover{background:#fff}#nav a.on{background:var(--ac);color:#fff}
+#nav a{display:block;padding:7px 10px;border-radius:5px;color:var(--ink);text-decoration:none}#nav a.on{background:var(--ac);color:#fff}
 #nav summary{padding:9px 10px;font:600 16.5px/1.2 var(--disp);cursor:pointer;border-radius:5px;list-style:none;display:flex}
-#nav summary::-webkit-details-marker{display:none}#nav summary:hover{background:#fff}
+#nav summary::-webkit-details-marker{display:none}
 #nav summary span{flex:none;width:1.4em;color:var(--ac)}
 #nav ul{list-style:none;padding:0 0 6px 1.3em}
 main{margin-left:var(--nav);padding:0 clamp(16px,4vw,48px) 60px}
@@ -53,12 +56,12 @@ main>*{max-width:980px;margin-inline:auto}
 
 /* chapter and topic */
 .ch{padding-top:44px}
-.open{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--ac);color:#fff;border-radius:10px;padding:26px 30px}
+.open{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;background:var(--ac);color:#fff;border-radius:10px;padding:26px 30px}
 .open .no{font:600 78px/1 var(--disp);color:var(--yel)}.open h2{font-size:34px}.open p{margin-top:8px;max-width:40em}
-.inch{list-style:none;padding:0;margin:14px 0 8px}.inch li{margin:0;border-bottom:1px solid var(--line)}.inch a{display:block;padding:9px 2px;text-decoration:none}.inch a:hover{text-decoration:underline}
+.inch{list-style:none;padding:0;margin:14px 0 8px}.inch li{margin:0;border-bottom:1px solid var(--line)}.inch a{display:block;padding:9px 2px;text-decoration:none}
 .tt{font-size:29px;color:var(--ac);margin:46px 0 16px;padding-top:16px;border-top:3px solid var(--ac)}
 .lead{font-size:1.06em;color:var(--mut);margin-bottom:16px;max-width:42em}
-.ph{font-size:22px;background:var(--ink);color:#fff;border-radius:6px;padding:10px 16px;margin:34px 0 16px;position:sticky;top:var(--bar);z-index:2}
+.ph{font-size:22px;background:var(--ink);color:#fff;border-radius:6px;padding:10px 16px;margin:34px 0 16px;position:sticky;top:calc(var(--bar) / var(--z,1));z-index:2}
 .pt{font-size:21px;margin:28px 0 12px;color:var(--ac)}.ps{font-size:18px;margin:22px 0 8px}
 .prep{background:var(--acs);border-radius:8px;padding:14px 20px;margin-bottom:20px}.prep h4{font-size:19px;margin-bottom:4px}
 .rst{background:none;border:1.5px solid var(--ac);color:var(--ac);border-radius:6px;padding:7px 13px;font-size:15px;font-weight:600;margin-bottom:14px}.rst[hidden]{display:none}
@@ -66,7 +69,6 @@ main>*{max-width:980px;margin-inline:auto}
 /* steps */
 .step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:120px}
 .num{width:44px;height:44px;border-radius:50%;border:0;background:var(--ac);color:#fff;font:600 20px/44px var(--disp);text-align:center;padding:0}
-.num:hover{background:var(--ink)}
 .num[aria-pressed=true]{background:#2E7D4A;font-size:0}.num[aria-pressed=true]::before{content:"✓";font-size:23px}
 .num[aria-pressed=true]+.c{opacity:.5}
 .c{min-width:0;padding-top:8px}
@@ -142,7 +144,6 @@ footer{margin-top:60px!important;border-top:1px solid var(--line);padding-top:16
 /* jobs: home cards and job sheets */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px}
 .card{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1.5px solid var(--line);border-radius:9px;color:var(--ink);text-decoration:none;background:#fff}
-.card:hover{border-color:var(--ac);background:var(--acs)}
 .card b{font:600 19px/1.2 var(--disp);color:var(--ac)}.card small{flex:1}
 .chips{display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px}
 .chips span{border-radius:20px;padding:2px 9px;background:var(--soft);color:var(--mut);font-weight:600}
@@ -163,7 +164,6 @@ footer{margin-top:60px!important;border-top:1px solid var(--line);padding-top:16
 .jr b{font:600 17.5px/1.3 var(--disp);text-align:right;white-space:nowrap}
 .jh{font-size:20px;margin:20px 0 6px}.jo{padding-left:1.4em}.jo li{margin:6px 0}
 .go{display:inline-block;margin-top:10px;background:var(--ac);color:#fff;border-radius:7px;padding:11px 22px;font-weight:600;text-decoration:none}
-.go:hover{background:var(--ink)}
 .jl{margin-bottom:6px}
 @media(max-width:680px){.jg,.jv{grid-template-columns:minmax(0,1fr)}.jr b{white-space:normal;max-width:62%}}
 @media print{.cp,.go,.gmb{display:none}}
@@ -198,3 +198,48 @@ footer{margin-top:60px!important;border-top:1px solid var(--line);padding-top:16
 .gf button{min-height:62px;border-radius:10px;border:0;font:600 19px/1.2 var(--disp);padding:8px 12px}
 #gmprev{background:var(--soft);color:var(--ink)}#gmprev:disabled{opacity:.35}
 #gmnext{background:var(--yel);color:#17212B}
+
+
+/* hover effects only with a mouse: on iPhone a tapped element would stay highlighted */
+@media(hover:hover){#res a:hover,#res a:focus{background:var(--acs)}#nav a:hover{background:#fff}#nav summary:hover{background:#fff}.inch a:hover{text-decoration:underline}.num:hover{background:var(--ink)}.card:hover{border-color:var(--ac);background:var(--acs)}.go:hover{background:var(--ink)}}
+
+/* iPhone and touch screens: readable sizes and 44 px tap targets */
+@media(max-width:680px){
+  small,.sm{font-size:.9em}
+  .chips{font-size:15px!important}.st{font-size:15px}.nt{font-size:15px}.ntr{font-size:15.5px}
+  .k{font-size:15px;min-width:22px;height:22px;line-height:22px}
+  .sub{grid-template-columns:32px minmax(0,1fr)}.sub>span{height:27px;border-radius:14px;font-size:15.5px;line-height:24px}.sub~p,.sub~ul{margin-left:41px}
+  #nav{font-size:16.5px}.fm h2{font-size:26px}
+  .qr b{font-size:24px}
+}
+@media(pointer:coarse){
+  #menu{min-height:44px;padding:0 14px}
+  #nav a,#nav summary{min-height:44px;display:flex;align-items:center}
+  .rst,.gmb,.cp,#gmd,#gmx{min-height:44px}
+  .inch a,.jo a,.help a{display:inline-block;padding-block:8px}
+  .buy label{padding:8px 0}
+  #zx{min-height:44px}
+}
+@media(max-width:380px){.bar{gap:8px;padding:0 10px}}
+/* phone held sideways: keep more room for the text */
+@media(max-height:500px){
+  .ph{position:static}
+  .gh{padding-block:6px}#gmt{display:none}.gi{padding-top:4px}#gmn{font-size:22px}
+  .gf button{min-height:48px}
+}
+/* tables that become cards when the screen is narrow or the text is large */
+.nw .stk thead,.nw2 .stk2 thead{display:none}
+.nw .stk,.nw .stk tbody,.nw .stk tr,.nw .stk td,.nw2 .stk2,.nw2 .stk2 tbody,.nw2 .stk2 tr,.nw2 .stk2 td{display:block;width:100%}
+.nw .stk tr,.nw2 .stk2 tr{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+.nw .stk td,.nw2 .stk2 td{border:0;padding:3px 0}
+.nw .stk td[data-l]::before,.nw2 .stk2 td[data-l]::before{content:attr(data-l);display:block;font:600 15px/1.3 var(--disp);color:var(--ac)}
+/* torque table as a list when the text is large */
+.nw2 .torq colgroup,.nw2 .torq thead{display:none}
+.nw2 .torq,.nw2 .torq tbody,.nw2 .torq .g,.nw2 .torq .g td{display:block;width:100%}
+.nw2 .torq tr:not(.g){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.nw2 .torq tr:not(.g) td{border:0;padding:0;text-align:left}
+.nw2 .torq tr:not(.g) td:first-child{grid-column:1/-1}
+.nw2 .torq tr:not(.g) td:nth-child(3){grid-row:2;grid-column:1}
+.nw2 .torq tr:not(.g) td:nth-child(3)::before{content:"Couple en N·m";display:block;font-size:15px;color:var(--mut)}
+.nw2 .torq tr:not(.g) td:nth-child(2){grid-row:2;grid-column:2;color:var(--mut);align-self:center}
+.nw2 .torq tr:not(.g) td:nth-child(2):not(:empty)::before{content:"× "}
