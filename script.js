@@ -63,6 +63,24 @@
     paint();
   });
 
+  // Shopping lists on the job sheets: ticks saved on this device, list can be shared or copied
+  $$('.buy').forEach(box => {
+    const boxes = $$('input', box);
+    boxes.forEach(c => {
+      c.checked = !!done[c.dataset.k];
+      c.addEventListener('change', () => { if (c.checked) done[c.dataset.k] = 1; else delete done[c.dataset.k]; save(); });
+    });
+    const btn = $('.cp', box), label = btn.textContent;
+    const say = t => { btn.textContent = t; setTimeout(() => { btn.textContent = label; }, 2500); };
+    btn.addEventListener('click', async () => {
+      const title = $('.tt', box.closest('article')).textContent;
+      const text = title + '\n' + boxes.filter(c => !c.checked).map(c => '- ' + c.nextElementSibling.textContent).join('\n');
+      try { if (navigator.share) { await navigator.share({ title, text }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+      try { await navigator.clipboard.writeText(text); say('Liste copiée'); }
+      catch { say('Copie impossible ici'); }
+    });
+  });
+
   // Search
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, ' ');
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
