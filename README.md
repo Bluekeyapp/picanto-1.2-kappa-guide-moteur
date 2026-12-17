@@ -4,12 +4,16 @@ Guide de réparation du moteur en français : démonter, contrôler et remonter,
 
 ## Ouvrir le guide
 
-Téléchargez le dossier (bouton **Code**, puis **Download ZIP**), décompressez-le et ouvrez `index.html` dans un navigateur. Le guide fonctionne sans connexion internet.
+En ligne, sur téléphone ou ordinateur : https://bluekeyapp.github.io/picanto-1.2-kappa-guide-moteur/
+
+Sans connexion : téléchargez le dossier (bouton **Code**, puis **Download ZIP**), décompressez-le et ouvrez `index.html` dans un navigateur. Le guide fonctionne sans connexion internet.
 
 ## Contenu
 
 - 8 chapitres : repères et diagnostic, moteur et boîte, distribution, culasse, bloc-cylindres, refroidissement, lubrification, admission et échappement
 - Couples de serrage et mesures en unités métriques
+- Fiches travaux : quoi acheter, quels outils, quelles étapes
+- Mode atelier : une étape à la fois, en gros caractères
 - Dessins à agrandir, recherche, étapes à cocher
 
 ## Fichiers
